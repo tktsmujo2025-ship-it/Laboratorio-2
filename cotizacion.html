@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>COTIZACION</title>
+<link rel="stylesheet" href="style5.css">
+<nav>
+        <ul>
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="principal.html">Pagina principal</a></li>
+            <li><a href="galeria.html">Galeria</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+            <li><a href="cotizacion.html">Cotizacion</a></li>
+        </ul>
+    </nav>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background-color: #e6f2ff;
+}
+
+.contenedor{
+    width: 500px;
+    margin: 30px auto;
+    background-color: white;
+    border: 2px solid #003366;
+    border-radius: 10px;
+    padding: 20px;
+}
+
+h1{
+    text-align: center;
+    color: #003366;
+}
+
+table{
+    width: 100%;
+}
+
+td{
+    padding: 8px;
+}
+
+select, input{
+    width: 100%;
+    padding: 5px;
+}
+
+button{
+    background-color: #0059b3;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+
+button:hover{
+    background-color: #003366;
+}
+
+#resultado{
+    margin-top: 15px;
+    border: 1px solid #003366;
+    padding: 10px;
+}
+</style>
+
+<script>
+function calcular(){
+
+    // Declaración de variables
+    let producto = document.getElementById("producto").value;
+    let cantidad = Number(document.getElementById("cantidad").value);
+
+    let precio = 0;
+
+    // Asignación de precios
+    if(producto == "Laptop HP 15"){
+        precio = 4500;
+    }
+    else if(producto == "Monitor Samsung 24"){
+        precio = 1200;
+    }
+    else if(producto == "Teclado Gamer RGB"){
+        precio = 250;
+    }
+    else if(producto == "Mouse Logitech"){
+        precio = 180;
+    }
+    else if(producto == "Audífonos Bluetooth"){
+        precio = 350;
+    }
+    else if(producto == "Samsung Galaxy"){
+        precio = 2800;
+    }
+    else if(producto == "Impresora Epson"){
+        precio = 1700;
+    }
+    else if(producto == "Cámara Web HD"){
+        precio = 220;
+    }
+
+    // Cálculos
+    let subtotal = precio * cantidad;
+    let iva = subtotal * 0.12;
+    let total = subtotal + iva;
+
+    // Mostrar resultados
+    document.getElementById("resultado").innerHTML =
+    "<b>Producto:</b> " + producto +
+    "<br><b>Precio Unitario:</b> Q" + precio.toFixed(2) +
+    "<br><b>Cantidad:</b> " + cantidad +
+    "<br><b>Subtotal:</b> Q" + subtotal.toFixed(2) +
+    "<br><b>IVA (12%):</b> Q" + iva.toFixed(2) +
+    "<br><b>Total:</b> Q" + total.toFixed(2);
+}
+</script>
+
+</head>
+<body>
+
+<div class="contenedor">
+
+<h1>Compra de Productos</h1>
+
+<table>
+    <tr>
+        <td>Seleccione un producto:</td>
+        <td>
+            <select id="producto">
+                <option>Laptop </option>
+                <option>Monitor </option>
+                <option>Teclado Gamer </option>
+                <option>Mouse </option>
+                <option>Audífonos Bluetooth</option>
+                <option>IPHONES</option>
+                <option>Impresora </option>
+                <option>Cámara Web </option>
+            </select>
+        </td>
+    </tr>
+
+    <tr>
+        <td>Cantidad:</td>
+        <td>
+            <input type="number" id="cantidad" min="1">
+        </td>
+    </tr>
+
+    <tr>
+        <td colspan="2" align="center">
+            <button onclick="calcular()">Calcular</button>
+        </td>
+    </tr>
+</table>
+
+<div id="resultado">
+    Resultado
+</div>
+
+</div>
+
+</body>
+</html>
